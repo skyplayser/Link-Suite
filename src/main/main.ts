@@ -418,7 +418,8 @@ function devView(): boolean {
 function settingsSnapshot(): SettingsSnapshot {
   return {
     suite: store.suite, suiteReadOnly: store.suiteReadOnly, background: store.launcher.background,
-    devDirs: CATALOG.filter(p => p.devDir !== undefined).map(p => {
+    // Ohne Ordner (z. B. ein neues Programm, das die Demo nicht kennt) einfach weglassen – nie abstürzen (1.0.9)
+    devDirs: CATALOG.filter(p => p.devDir !== undefined && devDirOf(p) !== null).map(p => {
       const d = devDirOf(p)!;
       const a = d.abs ? assessDevProject(d.abs, p.pkgName, p.renderer) : null;
       return { id: p.id, stored: d.stored, abs: d.abs ?? "", custom: d.custom, status: a?.status ?? "no-folder", missing: a ? firstMissing(a) : "folder" };

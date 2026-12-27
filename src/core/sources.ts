@@ -5,7 +5,7 @@ export const LAUNCHER_REPO = "skyplayser/Link-Suite";
 export const LAUNCHER_BUNDLE_ID = "de.nextphilm.linksuite";
 
 export type Kind = "dmg" | "zip" | "exe";
-export type SourceId = "lj" | "vj" | "vd" | "ljl" | "crew" | "suite";
+export type SourceId = "lj" | "vj" | "vd" | "ljl" | "crew" | "academy" | "suite";
 
 export interface ReleaseSource {
   id: SourceId;
@@ -25,7 +25,7 @@ const triple = (base: string) => (platform: string, arch: string): string | null
   platform === "darwin" ? `${base}-macos-${arch === "arm64" ? "arm64" : "intel"}.dmg` : platform === "win32" ? `${base}-windows.exe` : null;
 
 /** Quellen der Programme mit öffentlichen Releases (Stand 17.11.2026). VD-Link ist seit 1.0.0 öffentlich; Intel heißt dort „x64“.
- * Crew Link (seit 1.0.5) veröffentlicht bisher nur Vorabversionen. */
+ * Crew Link (seit 1.0.5) und Link-Suite Academy (seit 1.0.9) veröffentlichen bisher nur Vorabversionen. */
 export const SOURCES: Readonly<Record<SourceId, ReleaseSource>> = {
   lj: { id: "lj", name: "LJ Link", repo: "skyplayser/LJ-Link", bundleIds: ["dev.ljlinkpro"], asset: triple("LJ-Link") },
   vj: { id: "vj", name: "VJ-Link", repo: "skyplayser/VJ-LINK", bundleIds: ["de.nextphilm.vjlink"], asset: triple("VJ-Link") },
@@ -38,6 +38,7 @@ export const SOURCES: Readonly<Record<SourceId, ReleaseSource>> = {
     asset: (platform, _arch, version) => (platform === "darwin" && /^[0-9][0-9A-Za-z.-]{0,30}$/.test(version) ? `LJL-Link-${version}-macOS.zip` : null),
   },
   crew: { id: "crew", name: "Crew Link", repo: "skyplayser/Crew-Link", bundleIds: ["de.nextphilm.crewlink"], asset: triple("Crew-Link"), pre: true },
+  academy: { id: "academy", name: "Link-Suite Academy", repo: "skyplayser/Link-Suite-Academy", bundleIds: ["de.nextphilm.linkacademy"], asset: triple("Link-Suite-Academy"), pre: true },
   suite: { id: "suite", name: "Link-Suite", repo: LAUNCHER_REPO, bundleIds: [LAUNCHER_BUNDLE_ID], asset: triple("Link-Suite") },
 };
 

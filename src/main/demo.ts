@@ -97,6 +97,7 @@ process.on("SIGTERM", () => { console.log("dev: beendet"); process.exit(0); });
     root, apps,
     devDirs: {
       vj, vd, net: path.join(dev, "NET-Link"), crew: path.join(dev, "Crew-Link"), db: path.join(dev, "dB-Link"), pl: path.join(dev, "PL-Link"),
+      academy: path.join(dev, "Link-Academy"),
     },
     fakeRunning: new Set<ProgramId>(["vd"]),
     localIps: ["192.168.1.10"],
@@ -132,5 +133,6 @@ export const DEMO_RELEASES: { id: SourceId; latest: ReleaseInfo | null }[] = [
   { id: "vd", latest: demoRel("skyplayser/VD-Link", "0.2.0", "VD-Link-macos-arm64.dmg", 118_000_000, "Demo: Art-Net, sACN, 3D-Vorschau.") },
   { id: "ljl", latest: demoRel("skyplayser/LJL-Link", "0.3.1", "LJL-Link-0.3.1-macOS.zip", 1_641_371, "Demo: Club-Stick.") },
   { id: "crew", latest: { ...demoRel("skyplayser/Crew-Link", "0.1.0", "Crew-Link-macos-arm64.dmg", 110_000_000, "Demo: Timetable der Nacht."), prerelease: true } },
+  { id: "academy", latest: { ...demoRel("skyplayser/Link-Suite-Academy", "0.1.1", "Link-Suite-Academy-macos-arm64.dmg", 120_000_000, "Demo: Takt, Auflegen und Licht spielerisch lernen."), prerelease: true } },
   { id: "suite", latest: null },
 ];

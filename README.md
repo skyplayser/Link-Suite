@@ -12,13 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="#download-and-install"><img alt="Download Link-Suite 1.0.8" src="https://img.shields.io/badge/Download-Link--Suite%201.0.8-FF5C93?style=for-the-badge"></a>
+  <a href="#download-and-install"><img alt="Download Link-Suite 1.0.9" src="https://img.shields.io/badge/Download-Link--Suite%201.0.9-FF5C93?style=for-the-badge"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/skyplayser/Link-Suite/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/skyplayser/Link-Suite?include_prereleases&label=release&color=FFB020"></a>
   <a href="https://github.com/skyplayser/Link-Suite/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/skyplayser/Link-Suite/total?label=downloads&color=22C8F0"></a>
-  <img alt="Version 1.0.8" src="https://img.shields.io/badge/version-1.0.8-FF5C93">
+  <img alt="Version 1.0.9" src="https://img.shields.io/badge/version-1.0.9-FF5C93">
   <img alt="macOS 13+, Apple silicon and Intel" src="https://img.shields.io/badge/macOS%2013%2B-Apple%20silicon%20%7C%20Intel-3DDC84">
   <img alt="Windows 10/11, tested on Windows 11 (in a VM)" src="https://img.shields.io/badge/Windows-tested%20on%20Windows%2011%20(VM)-3DDC84">
   <img alt="Free" src="https://img.shields.io/badge/price-free-B45CFF">
@@ -41,7 +41,7 @@
 </p>
 
 The Link-Suite is a family of free programs for event technology: [LJ Link](https://github.com/skyplayser/LJ-Link),
-[LJL Link](https://github.com/skyplayser/LJL-Link), [VJ-Link](https://github.com/skyplayser/VJ-LINK), [VD-Link](https://github.com/skyplayser/VD-Link) and [Crew Link](https://github.com/skyplayser/Crew-Link) today,
+[LJL Link](https://github.com/skyplayser/LJL-Link), [VJ-Link](https://github.com/skyplayser/VJ-LINK), [VD-Link](https://github.com/skyplayser/VD-Link), [Crew Link](https://github.com/skyplayser/Crew-Link) and [Link-Suite Academy](https://github.com/skyplayser/Link-Suite-Academy) today,
 NET Link, PL Link and dB Link coming soon. **Link-Suite** is the launcher that holds them together. It shows
 every program of the suite in groups, installs and updates them straight from their GitHub releases, starts the ones on
 this computer, and lists the suite programs it hears on the show network. It also brings the suite chat with
@@ -56,7 +56,7 @@ connects to GitHub (to ask for new releases and download the ones you choose) an
 assistant at `api.link-suite.de`. No telemetry, no account.
 
 > [!NOTE]
-> **Version 1.0.8.** On macOS the QA of 0.3.1 called Link-Suite ready for release: installing and updating a real
+> **Version 1.0.9.** On macOS the QA of 0.3.1 called Link-Suite ready for release: installing and updating a real
 > program twice in a row worked. Some parts were only checked in the code or in a developer build (see
 > [What is tested](#what-is-tested)). The Windows version was **tested on Windows 11 (in a VM)**.
 > Link-Suite is not signed with Apple or Microsoft, so macOS and Windows warn once on the first start
@@ -191,6 +191,7 @@ Language, day or night, your name and place in the chat and the start animation 
 | <img src="docs/assets/icons/vd-link.svg" width="28" alt=""> **VD-Link** | 3D lighting visualiser for Art-Net and sACN: see the show before the rig hangs | beta, macOS and Windows | install and update | [GitHub](https://github.com/skyplayser/VD-Link) |
 | <img src="docs/assets/icons/net-link.svg" width="28" alt=""> **NET Link** | Who is on the show network? Finds IP conflicts, wrong subnets and missing multicast | coming soon | – | – |
 | <img src="docs/assets/icons/crew-link.svg" width="28" alt=""> **Crew Link** | Tonight's timetable: who plays when, one clock for everyone | alpha, macOS and Windows | install and update (from Link-Suite 1.0.6) | [GitHub](https://github.com/skyplayser/Crew-Link) · [Website](https://link-suite.de/en/crew-link/) |
+| <img src="public/icons/link-academy.svg" width="28" alt=""> **Link-Suite Academy** | Learn beat, DJing and lighting through play: 300 levels, 24 mini-games, keyboard, screen or MIDI controller | alpha, macOS and Windows | install and update (from Link-Suite 1.0.9) | [GitHub](https://github.com/skyplayser/Link-Suite-Academy) · [Website](https://link-suite.de/en/link-suite-academy/) |
 | <img src="docs/assets/icons/pl-link.svg" width="28" alt=""> **PL Link** | Patch and power load: DMX addresses, circuits and packing lists | coming soon | – | – |
 | <img src="docs/assets/icons/db-link.svg" width="28" alt=""> **dB Link** | Sound levels to DIN 15905-5: measure, warn, log | coming soon | – | – |
 
@@ -264,7 +265,7 @@ decided by that project, not by Link-Suite. That is why Link-Suite asks first.
 - It does not switch off Gatekeeper or SmartScreen and changes no system setting.
 - It needs no admin rights and asks for no password. Without admin rights, programs go to `~/Applications`.
 
-## State of version 1.0.8
+## State of version 1.0.9
 
 ### What is new in 0.3
 
@@ -282,7 +283,7 @@ decided by that project, not by Link-Suite. That is why Link-Suite asks first.
 | Area | State |
 |---|---|
 | Check for releases | asks GitHub at start and when you press the button; the check at start can be switched off |
-| Install and update | LJ Link, VJ-Link, VD-Link and Crew Link from their GitHub releases (VD-Link from 1.0.0 on, Crew Link from 1.0.6 on, also as a pre-release) |
+| Install and update | LJ Link, VJ-Link, VD-Link, Crew Link and Link-Suite Academy from their GitHub releases (VD-Link from 1.0.0 on, Crew Link from 1.0.6 on, Link-Suite Academy from 1.0.9 on, also as pre-releases) |
 | LJL Link | *To the stick*: into a folder or straight onto the club's USB stick, with a short guide; `club.json` still by hand |
 | Self-update | from [its own releases](https://github.com/skyplayser/Link-Suite/releases) (`skyplayser/Link-Suite`); the checked new version is put in place when you quit or click **Restart now** (macOS: replaced by a script; Windows from 1.0.3: the installer runs silently for your user) |
 | Start programs | installed apps, and developer projects with log bar when the developer view is on |
@@ -400,7 +401,7 @@ Network trouble? That is NET Link's job. It is in development; until then the fo
 
 ## For developers
 
-Version **1.0.8**: everything from 0.1 and 0.2 (program list, starting installed apps and developer projects, suite
+Version **1.0.9**: everything from 0.1 and 0.2 (program list, starting installed apps and developer projects, suite
 chat with EMERGENCY, ON THE NETWORK, installing and updating from GitHub, the club stick, the self-update), plus the new
 interface, the start animation with its launcher ending, the macOS polish and the per-user Windows installer. 1.0.1 brings the fixes from the Windows test, 1.0.2 a DE/EN
 switch in the title bar, 1.0.3 the self-update on Windows.
@@ -462,7 +463,7 @@ Without `--demo`, `--shot` shows the real programs of this computer (data also o
 
 ```
 src/core/       pure logic, no Electron, fully tested
-  catalog.ts    the eight programs (ids, app names, developer folders, one-liners)
+  catalog.ts    the nine programs (ids, app names, developer folders, one-liners)
   release.ts    install and update: release sources per program, GitHub digest, SHA256SUMS and signature,
                 allowed hosts, size, zip and bundle checks
   devproject.ts can a developer project start (package.json, node_modules/electron/path.txt, build)

@@ -12,14 +12,14 @@ import { LineSplitter, RingLog, stripAnsi } from "../src/core/ringlog";
 import { isNewer, newest } from "../src/core/version";
 
 describe("Katalog", () => {
-  it("enthält die acht Programme mit Kennungen und Ordnern aus dem Auftrag", () => {
-    expect(CATALOG.map(p => p.id).sort()).toEqual(["crew", "db", "lj", "ljl", "net", "pl", "vd", "vj"]);
+  it("enthält die neun Programme mit Kennungen und Ordnern aus dem Auftrag", () => {
+    expect(CATALOG.map(p => p.id).sort()).toEqual(["academy", "crew", "db", "lj", "ljl", "net", "pl", "vd", "vj"]);
     expect(programById("lj")!.bundleIds).toContain("dev.ljlinkpro");
     expect(programById("lj")!.appNames).toContain("LJ-Link-PRO.app");
     expect(programById("vj")!.bundleIds).toEqual(["de.nextphilm.vjlink"]);
     expect(programById("vd")!.bundleIds).toEqual(["de.nextphilm.vdlink"]);
     const dirs = Object.fromEntries(CATALOG.filter(p => p.devDir).map(p => [p.id, p.devDir]));
-    expect(dirs).toEqual({ vj: "~/Link-Suite/VJ-Link", vd: "~/Link-Suite/VD-Link", net: "~/Link-Suite/NET-Link", crew: "~/Link-Suite/Crew-Link", pl: "~/Link-Suite/PL-Link", db: "~/Link-Suite/dB-Link" });
+    expect(dirs).toEqual({ vj: "~/Link-Suite/VJ-Link", vd: "~/Link-Suite/VD-Link", net: "~/Link-Suite/NET-Link", crew: "~/Link-Suite/Crew-Link", pl: "~/Link-Suite/PL-Link", db: "~/Link-Suite/dB-Link", academy: "~/Link-Suite/Link-Academy" });
     for (const p of CATALOG) { expect(p.line.de).toBeTruthy(); expect(p.line.en).toBeTruthy(); expect(p.icon).toMatch(/\.(svg|png)$/); }
   });
 
@@ -39,7 +39,7 @@ describe("Katalog", () => {
   });
 
   it("Reihenfolge: große Karten und „Kommt bald“ in Release-Reihenfolge", () => {
-    expect(MAIN_ORDER).toEqual(["lj", "vj", "vd", "ljl", "crew"]);
+    expect(MAIN_ORDER).toEqual(["lj", "vj", "vd", "ljl", "crew", "academy"]);
     expect(soonPrograms().map(p => p.id)).toEqual(["net", "pl", "db"]);
   });
 });

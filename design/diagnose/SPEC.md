@@ -24,7 +24,7 @@ Derselbe Ordner, in dem `suite.json` liegt (alle Programme lesen ihn schon):
 | macOS | `~/Library/Application Support/Link-Suite/diagnose/<id>.json` |
 | Windows | `%APPDATA%\Link-Suite\diagnose\<id>.json` |
 
-`<id>` ist die Kennung aus dem Katalog des Launchers: `lj`, `ljl`, `vj`, `vd`, `net`, `crew`, `pl`, `db`.
+`<id>` ist die Kennung aus dem Katalog des Launchers: `lj`, `ljl`, `vj`, `vd`, `net`, `crew`, `pl`, `db`, `academy`.
 Nur schreiben, wenn der Ordner `Link-Suite` schon existiert (also Link-Suite installiert ist) – nie anlegen; darin
 `diagnose/` bei Bedarf anlegen. Atomar schreiben (erst `<id>.json.tmp`, dann umbenennen). Ist der Ordner nicht
 beschreibbar: still weiter ohne Diagnose (nie die Show stören).
@@ -109,7 +109,7 @@ Der Nutzer sieht vor dem Senden genau diesen Inhalt (Launcher: „Ansehen“) un
 
 | Programm | Weg |
 |---|---|
-| VJ-Link, VD-Link, Crew Link, NET Link, PL Link, dB Link (Electron/Node) | `diagnose-writer.ts` kopieren (Herkunft im Kopfkommentar lassen), `startDiagnose()` beim Start aufrufen, `report()` an den passenden Stellen |
+| VJ-Link, VD-Link, Crew Link, Link-Suite Academy, NET Link, PL Link, dB Link (Electron/Node) | `diagnose-writer.ts` kopieren (Herkunft im Kopfkommentar lassen), `startDiagnose()` beim Start aufrufen, `report()` an den passenden Stellen |
 | LJ Link (Java) | dieselbe Datei und dasselbe Format selbst schreiben (z. B. Jackson/Gson), Ort wie oben |
 | LJL Link (Swift, vom Stick) | dieselbe Datei; läuft auf dem Mac eines Gast-DJs – nur schreiben, wenn der Ordner schon existiert (also Link-Suite dort installiert ist) |
 

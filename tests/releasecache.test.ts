@@ -23,12 +23,12 @@ afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("Katalog-Version im Zwischenspeicher", () => {
   it("alter Speicher ohne Version: nur die fehlenden Programme sind neu", () => {
-    expect(staleSources(OLD)).toEqual(["vd", "crew"]);
+    expect(staleSources(OLD)).toEqual(["vd", "crew", "academy"]);
   });
   it("gleiche Version: `checked` zählt (auch „noch nicht veröffentlicht“), andere Version: alles neu", () => {
-    expect(staleSources({ catalog: CATALOG_VERSION, checked: ["lj", "vj", "vd", "ljl", "crew", "suite"], entries: {} })).toEqual([]);
-    expect(staleSources({ catalog: CATALOG_VERSION, checked: ["lj", "vj", "ljl", "crew", "suite"], entries: { vd: rel("0.3.0") } })).toEqual(["vd"]);
-    expect(staleSources({ catalog: CATALOG_VERSION + 1, checked: ["lj", "vj", "vd", "ljl", "crew", "suite"], entries: {} }).length).toBe(6);
+    expect(staleSources({ catalog: CATALOG_VERSION, checked: ["lj", "vj", "vd", "ljl", "crew", "academy", "suite"], entries: {} })).toEqual([]);
+    expect(staleSources({ catalog: CATALOG_VERSION, checked: ["lj", "vj", "ljl", "crew", "academy", "suite"], entries: { vd: rel("0.3.0") } })).toEqual(["vd"]);
+    expect(staleSources({ catalog: CATALOG_VERSION + 1, checked: ["lj", "vj", "vd", "ljl", "crew", "academy", "suite"], entries: {} }).length).toBe(7);
     expect(staleSources(undefined)).toEqual([]);
   });
   it("Start mit altem Speicher: VD-Link sofort und zuerst geprüft; danach Speicher mit Version und `checked`", async () => {
@@ -37,7 +37,7 @@ describe("Katalog-Version im Zwischenspeicher", () => {
     const saved: Record<string, unknown>[] = [];
     const ins = make(saved);
     ins.loadCache(OLD);
-    expect(ins.staleIds()).toEqual(["vd", "crew"]);
+    expect(ins.staleIds()).toEqual(["vd", "crew", "academy"]);
     // Bekannte Programme bleiben aus dem Speicher sichtbar
     expect(ins.snapshot().entries.find(e => e.id === "lj")).toMatchObject({ check: "ok", cached: true });
     await ins.check(false); // Start: der Speicher zählt nie als frische Prüfung
@@ -45,7 +45,7 @@ describe("Katalog-Version im Zwischenspeicher", () => {
     expect(ins.staleIds()).toEqual([]);
     const c = saved.at(-1)!;
     expect(c.catalog).toBe(CATALOG_VERSION);
-    expect([...(c.checked as string[])].sort()).toEqual(["crew", "lj", "ljl", "suite", "vd", "vj"]);
+    expect([...(c.checked as string[])].sort()).toEqual(["academy", "crew", "lj", "ljl", "suite", "vd", "vj"]);
     // nächster Start mit diesem Speicher: nichts mehr neu
     expect(staleSources(c as never)).toEqual([]);
   });
@@ -75,7 +75,7 @@ describe("Katalog-Version im Zwischenspeicher", () => {
     const ins = make([]);
     ins.loadCache(OLD);
     await ins.check(true);
-    expect(urls.length).toBe(6);
+    expect(urls.length).toBe(7);
     expect(urls[0]).toContain("/VD-Link/");
   });
   it("Prüfung scheitert (kein Netz): VD-Link bleibt neu und wird beim nächsten Mal wieder zuerst geprüft", async () => {
@@ -84,7 +84,7 @@ describe("Katalog-Version im Zwischenspeicher", () => {
     const ins = make(saved);
     ins.loadCache(OLD);
     await ins.check(false);
-    expect(ins.staleIds()).toEqual(["vd", "crew"]);
+    expect(ins.staleIds()).toEqual(["vd", "crew", "academy"]);
     expect(saved.length).toBe(0);
   });
   it("Crew Link (nur Vorabversionen): fragt die Release-Liste und nimmt das neueste, das kein Entwurf ist", async () => {
@@ -111,5 +111,20 @@ describe("Katalog-Version im Zwischenspeicher", () => {
     const ins = make([]);
     await ins.check(true);
     expect(ins.snapshot().entries.find(x => x.id === "crew")).toMatchObject({ check: "missing", latest: null });
+  });
+  it("Link-Suite Academy (nur Vorabversionen): neues Repo, Dateien nach triple(\"Link-Suite-Academy\")", async () => {
+    const urls: string[] = [];
+    const asset = (n: string) => ({ name: n, browser_download_url: `https://github.com/skyplayser/Link-Suite-Academy/releases/download/v0.1.1/${n}`, size: 100, digest: "sha256:" + "b".repeat(64) });
+    vi.stubGlobal("fetch", vi.fn(async (u: string) => {
+      urls.push(String(u));
+      if (String(u).includes("/Link-Suite-Academy/")) return new Response(JSON.stringify([
+        { tag_name: "v0.1.1", draft: false, prerelease: true, html_url: "https://github.com/skyplayser/Link-Suite-Academy/releases/tag/v0.1.1", assets: [asset("Link-Suite-Academy-windows.exe"), asset("SHA256SUMS")] },
+      ]), { status: 200 });
+      return new Response("", { status: 404 });
+    }));
+    const ins = make([]);
+    await ins.check(true);
+    expect(urls).toContain("https://api.github.com/repos/skyplayser/Link-Suite-Academy/releases?per_page=10");
+    expect(ins.snapshot().entries.find(x => x.id === "academy")!.latest).toMatchObject({ version: "0.1.1", asset: "Link-Suite-Academy-windows.exe", prerelease: true });
   });
 });

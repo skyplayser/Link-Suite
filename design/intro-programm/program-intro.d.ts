@@ -1,15 +1,15 @@
 // Typen zu program-intro.js (Link-Suite · gemeinsame Startanimation, Baustein 1.0). Für VJ-Link, VD-Link und die
 // TypeScript-Programme. Neben program-intro.js legen; Import: import { playProgramIntro } from "./intro/program-intro.js".
 
-export type AppId = "lj" | "ljl" | "vj" | "vd" | "net" | "cr" | "pl" | "db";
+export type AppId = "lj" | "ljl" | "vj" | "vd" | "net" | "cr" | "pl" | "db" | "la";
 
 export interface IntroImages {
   /** Suite-Zeichen (icons/suite-symbol.svg) */
   symbol: string;
   /** Suite-Logo passend zum Modus (icons/suite-logo-dark.svg | -light.svg) */
   suiteLogo: string;
-  /** Icons aller acht Programme */
-  icons: Record<AppId, string>;
+  /** Icons der acht Programme aus ORDER, dazu das eigene, wenn es dort (noch) nicht steht (fanOf) */
+  icons: Partial<Record<AppId, string>>;
   /** Logo des geöffneten Programms passend zum Modus – nötig bei targetKind "logo" ohne signTarget */
   logo?: string;
 }
@@ -46,6 +46,7 @@ export interface ProgramIntroOptions {
 export interface IntroDone { app: AppId; skipped: boolean; shown: boolean }
 
 export declare const ORDER: readonly AppId[];
+export declare function fanOf(app: AppId): readonly AppId[];
 export declare const BRANDS: Record<string, { logoBox: number[]; sign: { w: number; y: number; h: number }; iconSignW: number; iconSignCy: number }>;
 export declare function defaultImages(base: string, theme: "dark" | "light", app: AppId): IntroImages;
 export declare function playProgramIntro(o: ProgramIntroOptions): { finish(skipped: boolean): void; done: Promise<IntroDone> };

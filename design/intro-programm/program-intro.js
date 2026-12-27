@@ -8,7 +8,7 @@
 // CSP-fest: keine style-Attribute, kein innerHTML – nur CSSOM (el.style.x = …) und Web Animations API.
 // Einbau: EINBAU.md. Typen: program-intro.d.ts.
 
-/** @typedef {'lj'|'ljl'|'vj'|'vd'|'net'|'cr'|'pl'|'db'} AppId */
+/** @typedef {'lj'|'ljl'|'vj'|'vd'|'net'|'cr'|'pl'|'db'|'la'} AppId */
 
 /**
  * @typedef {Object} IntroImages
@@ -46,6 +46,9 @@
 /** Reihenfolge des Fächers (Wunsch: LJ, LJL, VJ, VD, NET, Crew, PL, dB). */
 export const ORDER = /** @type {AppId[]} */ (['lj', 'ljl', 'vj', 'vd', 'net', 'cr', 'pl', 'db']);
 
+/** Fächer für ein Programm: Wer (noch) nicht in ORDER steht, kommt hinten dazu. So brauchen die anderen Programme sein Icon nicht. */
+export const fanOf = (/** @type {AppId} */ app) => (ORDER.includes(app) ? ORDER : [...ORDER, app]);
+
 /** Lage der Zeichen, aus Link-Suite/Konzepte/_Startanimation (make_startanimation.py): viewBox des Logos, Zeichen-Box
  *  im Logo (x ab 0, Breite w), Breite und Mitte (y) des Zeichens im 1024er-Icon. LJL hat (noch) kein Logo. */
 export const BRANDS = {
@@ -57,6 +60,7 @@ export const BRANDS = {
   net: { logoBox: [-8, 4.35, 585.33, 83.65], sign: { w: 166, y: 25, h: 44.15 }, iconSignW: 564, iconSignCy: 713.19 },
   cr: { logoBox: [-8, 3.99, 634.28, 85.09], sign: { w: 166, y: 14, h: 66 }, iconSignW: 552, iconSignCy: 704 },
   db: { logoBox: [-8, -14, 518.45, 108], sign: { w: 166, y: -6, h: 92 }, iconSignW: 470, iconSignCy: 662 },
+  la: { logoBox: [-8, -8, 836.66, 114.78], sign: { w: 166, y: 0, h: 90 }, iconSignW: 540, iconSignCy: 712.5 },
 };
 
 /**
@@ -69,7 +73,7 @@ export const BRANDS = {
 export function defaultImages(base, theme, app) {
   const m = theme === 'light' ? 'light' : 'dark';
   /** @type {Record<string,string>} */ const icons = {};
-  for (const id of ORDER) icons[id] = base + id + (id === 'ljl' ? '-icon.png' : '-icon.svg');
+  for (const id of fanOf(app)) icons[id] = base + id + (id === 'ljl' ? '-icon.png' : '-icon.svg');
   return { symbol: base + 'suite-symbol.svg', suiteLogo: base + 'suite-logo-' + m + '.svg', icons: /** @type {Record<AppId,string>} */ (icons),
     logo: app === 'ljl' ? undefined : base + app + '-logo-' + m + '.svg' };
 }
@@ -175,15 +179,15 @@ export function playProgramIntro(o) {
   // ================================================ 2 · 320–1140 ms: Zeichen rückt hoch, acht Programme fächern auf
   const upS = cy - 96 * k;
   run(sym, [{ transform: pose(sym, cx, cy, 1) }, { transform: pose(sym, cx, upS, 0.62) }], 320, 520);
-  const n = ORDER.length, F0 = 92 * k, G0 = 22 * k, rowY = cy + 64 * k;
+  const fan = fanOf(app), n = fan.length, F0 = 92 * k, G0 = 22 * k, rowY = cy + 64 * k;
   const fit = Math.min(1, (W * 0.92) / (n * F0 + (n - 1) * G0)), F = F0 * fit, G = G0 * fit;
   const slotX = (/** @type {number} */ i) => cx - (n * F + (n - 1) * G) / 2 + F / 2 + i * (F + G);
-  const me = ORDER.indexOf(app);
+  const me = fan.indexOf(app);
 
   // Ziel des geöffneten Programms (Last) und seine Endgröße
   const t = landing();
   /** @type {(HTMLImageElement & {_c: number[]})|null} */ let mine = null;
-  ORDER.forEach((id, i) => {
+  fan.forEach((id, i) => {
     const x = slotX(i);
     if (id === app) {
       mine = put(o.images.icons[id], t.x, t.y, t.lay);

@@ -1,7 +1,7 @@
 // Eingebaute Liste der Suite-Programme (Konzept „Die Programme der Suite“, Stand 15.11.2026).
 // Nur diese Programme zeigt und startet der Launcher. Keine Liste aus dem Netz.
 
-export type ProgramId = "lj" | "ljl" | "vj" | "vd" | "net" | "crew" | "pl" | "db";
+export type ProgramId = "lj" | "ljl" | "vj" | "vd" | "net" | "crew" | "pl" | "db" | "academy";
 
 /** Stand des Programms: veröffentlicht, Beta, Alpha, in Entwicklung (noch kein Release), Konzept. */
 export type Stage = "release" | "beta" | "alpha" | "dev" | "concept";
@@ -90,10 +90,18 @@ export const CATALOG: readonly Program[] = [
     devDir: "~/Link-Suite/dB-Link", pkgName: "db-link", renderer: RENDERER_DEFAULT,
     stage: "concept", soon: 3, winName: "dB Link",
   },
+  {
+    id: "academy", name: "Link-Suite Academy", icon: "link-academy.svg",
+    line: { de: "Takt, Auflegen und Licht spielerisch lernen.", en: "Learn beat, DJing and lighting through play." },
+    // „Link-Academy.app“: alter Name von 0.1.0 (gleiche Kennung) – wird gefunden und beim Update ersetzt
+    bundleIds: ["de.nextphilm.linkacademy"], appNames: ["Link-Suite Academy.app", "Link-Academy.app"],
+    devDir: "~/Link-Suite/Link-Academy", pkgName: "link-suite-academy", renderer: RENDERER_DEFAULT,
+    stage: "alpha", knownRelease: "0.1.1", winName: "Link-Suite Academy",
+  },
 ];
 
-/** Reihenfolge der großen Karten (Design: LJ Link, VJ-Link, VD-Link, LJL Link; Crew Link seit 1.0.5). */
-export const MAIN_ORDER: readonly ProgramId[] = ["lj", "vj", "vd", "ljl", "crew"];
+/** Reihenfolge der großen Karten (Design: LJ Link, VJ-Link, VD-Link, LJL Link; Crew Link seit 1.0.5, Link-Suite Academy seit 1.0.9). */
+export const MAIN_ORDER: readonly ProgramId[] = ["lj", "vj", "vd", "ljl", "crew", "academy"];
 
 const BY_ID = new Map<string, Program>(CATALOG.map(p => [p.id, p]));
 

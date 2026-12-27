@@ -8,6 +8,7 @@ describe("Zuordnung und Kontext", () => {
   it("Programme → Kennung des Dienstes", () => {
     expect(helpSlug("vj")).toBe("vj-link");
     expect(helpSlug("crew")).toBe("crew-link");
+    expect(helpSlug("academy")).toBe("link-suite-academy");
     expect(helpSlug("suite")).toBe("launcher");
     expect(helpSlug("net")).toBeNull();
     expect(helpSlug("__proto__")).toBeNull();

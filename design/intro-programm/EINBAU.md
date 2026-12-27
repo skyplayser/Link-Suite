@@ -158,3 +158,11 @@ Neuladen verwenden oder auf `done` plus 200 ms warten.
 `"".split(",").map(Number)` ergibt `[0]` – ohne Schalter (oder mit leerem Wert) würde jeder normale Start das Intro bei
 0 ms festhalten. Leere Angabe = **kein** Standbild: nur endliche Zahlen ≥ 0 aus nicht-leeren Teilen übernehmen
 (`s.split(",").map(x => x.trim()).filter(Boolean).map(Number).filter(Number.isFinite)`). Fund: PL Link.
+
+## Nachtrag 4 (27.12.2026): Link-Suite Academy (`app:'la'`)
+
+- Neu in `BRANDS`: `la`, dazu `icons/la-icon.svg` und `icons/la-logo-{dark,light}.svg`.
+- `ORDER` bleibt bei acht. Ein Programm, das dort nicht steht, hängt der Baustein nur in seinem **eigenen** Fächer hinten an
+  (`fanOf`). Für die acht anderen ändert sich nichts, auch wenn sie den Baustein neu kopieren.
+- Soll Link-Suite Academy überall im Fächer stehen: `'la'` in `ORDER` aufnehmen **und** `la-icon.svg` in die Bilderliste der
+  Kopierskripte aller Programme eintragen, sonst fehlt dort ein Bild.

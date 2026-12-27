@@ -160,6 +160,25 @@ describe("Unter Windows immer der Installer, nie Ersetzen über .neu/.alt (1.0.0
     expect(installWay("ljl", "LJL-Link-0.3.1-macOS.zip", "darwin")).toBe("ljl-zip");
     expect(installWay("lj", "LJ-Link-windows.exe", "darwin")).toBeNull();
   });
+  it.runIf(process.platform === "darwin")("place() ersetzt eine App mit altem Namen im selben Ordner (Link-Academy.app → Link-Suite Academy.app)", async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "linksuite-place-"));
+    const target = path.join(root, "Applications"), src = path.join(root, "dmg");
+    const mk = (dir: string, name: string, v: string) => {
+      fs.mkdirSync(path.join(dir, name, "Contents"), { recursive: true });
+      fs.writeFileSync(path.join(dir, name, "Contents", "Info.plist"), `<plist><dict><key>CFBundleShortVersionString</key><string>${v}</string></dict></plist>`);
+    };
+    mk(target, "Link-Academy.app", "0.1.0");
+    mk(src, "Link-Suite Academy.app", "0.1.1");
+    const ins = new Installer({
+      version: "1.0.9", dataDir: path.join(root, "data"), installedPath: () => null, isRunning: async () => false,
+      askQuit: async () => false, pickLjlTarget: async () => null, onChange() {}, say: k => k, platform: "darwin",
+    });
+    const place = (ins as unknown as { place(a: string, b: string, c: string, d: () => Promise<boolean>): Promise<string> }).place.bind(ins);
+    const dest = await place(path.join(src, "Link-Suite Academy.app"), target, path.join(target, "Link-Academy.app"), async () => true);
+    expect(dest).toBe(path.join(target, "Link-Suite Academy.app"));
+    expect(fs.readdirSync(target).sort()).toEqual(["Link-Suite Academy.app"]); // alte App weg, keine .alt/.neu-Reste
+    expect(fs.readFileSync(path.join(dest, "Contents", "Info.plist"), "utf8")).toContain("0.1.1");
+  });
   it("place() verweigert unter Windows", async () => {
     const ins = new Installer({
       version: "1.0.0", dataDir: fs.mkdtempSync(path.join(os.tmpdir(), "linksuite-w-")), installedPath: () => null, isRunning: async () => false,

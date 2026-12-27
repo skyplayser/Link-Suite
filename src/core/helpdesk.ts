@@ -17,15 +17,15 @@ export const HELP_INPUT_MAX = 1800;
 export const HELP_MAX_LOG = 12000;
 
 /** Programm-Kennungen, die der Dienst kennt. */
-export type HelpSlug = "lj-link" | "vj-link" | "vd-link" | "ljl-link" | "crew-link" | "launcher";
-const SLUGS: Readonly<Record<string, HelpSlug>> = { lj: "lj-link", vj: "vj-link", vd: "vd-link", ljl: "ljl-link", crew: "crew-link", suite: "launcher" };
+export type HelpSlug = "lj-link" | "vj-link" | "vd-link" | "ljl-link" | "crew-link" | "link-suite-academy" | "launcher";
+const SLUGS: Readonly<Record<string, HelpSlug>> = { lj: "lj-link", vj: "vj-link", vd: "vd-link", ljl: "ljl-link", crew: "crew-link", academy: "link-suite-academy", suite: "launcher" };
 
 /** Kennung im Launcher (catalog.ts oder „suite“) → Kennung beim Dienst; Programme ohne Wiki-Teil (noch) → null. */
 export function helpSlug(id: unknown): HelpSlug | null {
   return typeof id === "string" && Object.hasOwn(SLUGS, id) ? SLUGS[id]! : null;
 }
 /** Launcher-Kennungen, die man im Assistenten wählen kann (Reihenfolge der Auswahl). */
-export const HELP_PROGRAMS: readonly string[] = ["suite", "lj", "vj", "vd", "ljl", "crew"];
+export const HELP_PROGRAMS: readonly string[] = ["suite", "lj", "vj", "vd", "ljl", "crew", "academy"];
 
 export const DEVICE_ID = /^[A-Za-z0-9_-]{16,64}$/;
 /** Stand des KI-Hinweises; steigt, wenn sich sein Inhalt ändert (dann fragt Link-Suite neu). */
